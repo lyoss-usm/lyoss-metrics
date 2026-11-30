@@ -31,8 +31,10 @@
 
 ## Reglas de los marts
 
-- Los marts se reconstruyen en cada actualización diaria a partir de raw y se publican en dos destinos: privado (todos los repos) y público (solo visibilidad actual `public`). No llevan columna de visibilidad.
-- Leen **tareas** completas, nunca extracciones (ver [ingestion.md](ingestion.md)).
+- Los marts se reconstruyen en cada actualización diaria a partir de raw (`sql/marts/`, en orden de archivo; `make marts` en local).
+- Se publican en dos datasets: `marts` (privado, todos los repos) y `marts_public` (solo repos con visibilidad actual `public`, sin columnas privadas como `name` o `visibility`). Qué marts se publican y qué columnas se quitan se define en `PUBLIC_COPIES` de `collector/marts.py`.
+- Leen **tareas** completas, nunca extracciones: la vista `marts.tareas_completas` aplica la definición de [ingestion.md](ingestion.md).
+- Cada consulta tiene `maximum_bytes_billed` (1 GB por defecto). BigQuery factura un mínimo de 10 MB por tabla referenciada: conviene evitar referencias innecesarias a tablas raw.
 - Las métricas usan los datos disponibles aunque cubran menos que el período pedido, y señalan los períodos incompletos o no calculables.
 - Las métricas de crecimiento necesitan al menos 2 días de datos.
 - Las visitas son totales, no únicas.
@@ -48,14 +50,15 @@ Una fila por repo, con su estado en la última ejecución completa de la tarea `
 | Tipo | Campo | Descripción |
 | --- | --- | --- |
 | INT64 | repo_id | `repos.id` |
-| STRING | name | nombre actual |
-| STRING | display_name | nombre para vistas públicas (`custom_display`) |
+| STRING | name | nombre actual (solo privado) |
+| STRING | display_name | nombre para vistas, único: `custom_display` (o `name` si es null); si se repite, `custom_display (name)` |
+| STRING | visibility | visibilidad actual (solo privado) |
 | BOOLEAN | fork, archived, disabled, is_template | banderas del repo |
 | STRING | license | `license_key`, o "sin licencia" |
 | BOOLEAN | has_issues, has_projects, has_wiki, has_pages, has_discussions, allow_forking | features habilitadas |
 | TIMESTAMP | pushed_at | último push; si es null, `created_at` |
 | DATE | snapshot_date | fecha UTC de `run_at` de la extracción de origen |
-| BOOLEAN | fresh | `snapshot_date` coincide con la fecha de la última extracción que escribió filas en alguna tabla raw de datos |
+| BOOLEAN | fresh | `snapshot_date` coincide con la fecha de la última escritura en alguna tabla raw de datos (metadatos `__TABLES__`) |
 
 Decisiones: una foto vieja se muestra con `fresh = false` hasta que haya una nueva; la categoría de `pushed_at` se calcula en el dashboard; lenguaje y tópicos viven en el mart de tendencias.
 

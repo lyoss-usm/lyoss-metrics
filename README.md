@@ -18,7 +18,7 @@ Cloud Scheduler (00:30 UTC) ──► Cloud Run Job (collector) ──► BigQue
 | --- | --- |
 | `collector/` | Código del recolector |
 | `tests/` | Tests unitarios (sin red ni credenciales) |
-| `sql/` | DDL de las tablas raw y consultas de verificación |
+| `sql/` | DDL de las tablas raw (`ddl/`), marts (`marts/`) y consultas de verificación |
 | `infra/` | Scripts `gcloud` para crear los recursos de GCP |
 | `scripts/` | Utilidades (auditoría de endpoints de GitHub) |
 | `docs/` | Documentación del producto |

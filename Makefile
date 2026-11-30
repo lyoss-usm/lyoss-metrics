@@ -16,7 +16,7 @@ export REGION AR_REPO
 IMAGE_BASE = $(REGION)-docker.pkg.dev/$(PROJECT_ID)/$(AR_REPO)/collector
 TAG_FILE = .last-image-tag
 
-.PHONY: help install lock auth check-project db-raw db-test db-test-reset run run-task verificar test registry image push audit clean
+.PHONY: help install lock auth check-project db-raw db-test db-test-reset run run-task marts db-marts verificar test registry image push audit clean
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -48,6 +48,14 @@ run: ## Corrida completa (la configuracion, incluido DATASET, sale de .env)
 run-task: ## Ejecuta una tarea: make run-task TASK=users [REPO_ID=123]
 	@test -n "$(TASK)" || { echo "Uso: make run-task TASK=<tarea> [REPO_ID=N]"; exit 1; }
 	uv run python -m collector.main --task $(TASK) $(if $(REPO_ID),--repo-id $(REPO_ID))
+
+db-marts: check-project ## Crea los datasets de marts y da permisos a sa-collector
+	./infra/06_marts.sh
+
+marts: ## Reconstruye los marts (por defecto raw -> marts_dev y marts_dev_public)
+	DATASET=$(or $(RAW),raw) MARTS_DATASET=$(or $(MARTS),marts_dev) \
+	MARTS_PUBLIC_DATASET=$(or $(MARTS_PUBLIC),marts_dev_public) \
+	uv run python -m collector.marts
 
 verificar: check-project ## Verifica una extraccion: make verificar EID=<extraction_id> [DRY=1 solo estima bytes]
 	@test -n "$(EID)" || { echo "Uso: make verificar EID=<extraction_id> [DRY=1]"; exit 1; }

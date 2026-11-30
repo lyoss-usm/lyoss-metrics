@@ -74,6 +74,7 @@ Cuotas de GitHub: 5.000 req/h (REST) y 5.000 pts/h (GraphQL) por instalación; `
 | --- | --- | --- |
 | `sa-collector` | `bigquery.jobUser` | proyecto |
 | `sa-collector` | `bigquery.dataEditor` | dataset `raw` |
+| `sa-collector` | `bigquery.dataEditor` | datasets `marts` y `marts_public` |
 | `sa-collector` | `secretmanager.secretAccessor` | secreto de la GitHub App |
 | `sa-scheduler` | `run.invoker` | el Cloud Run Job |
 
