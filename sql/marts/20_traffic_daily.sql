@@ -6,12 +6,12 @@ WITH capturas AS (
   SELECT 'views' AS metrica, v.repo_id, DATE(v.timestamp) AS fecha, v.count, v.uniques,
          v.extraction_id, DATE_DIFF(DATE(v.run_at), DATE(v.timestamp), DAY) AS desfase
   FROM `{{raw}}.traffic_views` AS v
-  JOIN `{{marts}}.tareas_completas` AS t USING (extraction_id, task)
+  JOIN `{{priv}}.tareas_completas` AS t USING (extraction_id, task)
   UNION ALL
   SELECT 'clones', c.repo_id, DATE(c.timestamp), c.count, c.uniques,
          c.extraction_id, DATE_DIFF(DATE(c.run_at), DATE(c.timestamp), DAY)
   FROM `{{raw}}.traffic_clones` AS c
-  JOIN `{{marts}}.tareas_completas` AS t USING (extraction_id, task)
+  JOIN `{{priv}}.tareas_completas` AS t USING (extraction_id, task)
 ),
 ultima AS (
   SELECT

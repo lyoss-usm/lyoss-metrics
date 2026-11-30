@@ -3,7 +3,7 @@
 CREATE OR REPLACE TABLE `{{marts}}.repos_snapshot` AS
 WITH ultima_repos AS (
   SELECT extraction_id
-  FROM `{{marts}}.tareas_completas`
+  FROM `{{priv}}.tareas_completas`
   WHERE task = 'repos'
   ORDER BY extraction_id DESC
   LIMIT 1

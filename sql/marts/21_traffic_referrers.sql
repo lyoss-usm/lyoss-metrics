@@ -4,7 +4,7 @@
 CREATE OR REPLACE TABLE `{{marts}}.traffic_referrers` AS
 WITH ultima_tarea AS (
   SELECT task, ARRAY_AGG(extraction_id ORDER BY extraction_id DESC LIMIT 1)[OFFSET(0)] AS extraction_id
-  FROM `{{marts}}.tareas_completas`
+  FROM `{{priv}}.tareas_completas`
   WHERE familia = 'traffic_referrers'
   GROUP BY task
 )

@@ -40,6 +40,24 @@ SELECT 'publico: traffic_referrers sin repos privados',
        COUNTIF(repo_id NOT IN (SELECT repo_id FROM publicos)) = 0
 FROM marts_dev_public.traffic_referrers
 UNION ALL
+SELECT 'publico: repo_topics sin repos privados',
+       COUNTIF(repo_id NOT IN (SELECT repo_id FROM publicos)) = 0
+FROM marts_dev_public.repo_topics
+UNION ALL
+SELECT 'publico: org_repos de trending_topics no supera al privado',
+       COUNTIF(pub.org_repos > priv.org_repos) = 0
+FROM marts_dev_public.trending_topics AS pub
+JOIN marts_dev.trending_topics AS priv USING (topic)
+UNION ALL
+SELECT 'trending_rank igual en repo_topics y trending_topics',
+       COUNTIF(a.trending_rank IS DISTINCT FROM b.trending_rank) = 0
+FROM marts_dev.repo_topics AS a
+JOIN marts_dev.trending_topics AS b USING (topic)
+UNION ALL
+SELECT 'trending_topics: ranking sin huecos ni repetidos',
+       COUNT(DISTINCT trending_rank) = COUNT(*) AND MAX(trending_rank) = COUNT(*)
+FROM marts_dev.trending_topics
+UNION ALL
 SELECT 'display_name unico en repos_snapshot',
        COUNT(*) = COUNT(DISTINCT display_name)
 FROM marts_dev.repos_snapshot;
