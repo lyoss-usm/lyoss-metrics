@@ -1,4 +1,4 @@
-"""Autenticacion como GitHub App (mvp-ingesta.md, seccion 10).
+"""Autenticacion como GitHub App.
 
 JWT (RS256) firmado con la clave privada -> token de instalacion (dura 1 h).
 La clave privada se lee de Secret Manager con ADC y solo vive en memoria.

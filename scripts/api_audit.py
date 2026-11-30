@@ -5,8 +5,8 @@
 2. Estima (o mide con --full) el costo en cuota de API de una corrida completa.
 
 Uso:
-    python api_audit.py          # estima paginas a partir de la 1a pagina + metadatos
-    python api_audit.py --full   # pagina TODO literalmente (mas caro en cuota)
+    python scripts/api_audit.py          # estima paginas a partir de la 1a pagina + metadatos
+    python scripts/api_audit.py --full   # pagina TODO literalmente (mas caro en cuota)
 
 El token se lee de GH_TOKEN (entorno) o, si no existe, de .env junto a este script.
 """
@@ -27,7 +27,7 @@ ORG = "lyoss-usm"
 REPO = "Plataforma-CdRS"
 PER_PAGE = 100
 SEARCH_MAX_RESULTS = 1000  # tope duro de /search
-# Decisiones de 0-capa-datos/general.md y borrador-tablas-raw.md
+# Decisiones de docs/data-model.md y docs/ingestion.md
 TRENDING_DAYS = 7      # "creados desde 7 dias antes de run_at"
 TOP_LIMIT = 100        # top_limit de la ingesta (>=100); pendiente de definir
 TRENDING_ATTR = "stars"

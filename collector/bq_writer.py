@@ -1,4 +1,4 @@
-"""Carga a BigQuery con load jobs (mvp-ingesta.md, seccion 6).
+"""Carga a BigQuery con load jobs.
 
 JSON por lineas desde memoria, WRITE_APPEND, CREATE_NEVER, sin autodetect: BigQuery usa el
 esquema de la tabla existente. Sin reintentos: si el job falla, se lanza la excepcion.

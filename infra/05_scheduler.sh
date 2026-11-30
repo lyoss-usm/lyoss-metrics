@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Programa la ejecucion diaria del Cloud Run Job (mvp-ingesta.md, secciones 8 y 9):
+# Programa la ejecucion diaria del Cloud Run Job:
 #   1. sa-scheduler recibe roles/run.invoker SOLO sobre el job (incluye run.jobs.run).
 #   2. Cloud Scheduler (00:30 UTC) hace POST a la API v2 de Cloud Run con OAuth (no OIDC).
 # Reejecutable: el binding de IAM es idempotente y el job de Scheduler se crea o se actualiza.

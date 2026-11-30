@@ -15,7 +15,7 @@ def _custom_property(props: Optional[dict], key: str) -> Optional[str]:
 
 
 def repo_row(repo: dict[str, Any], ctx: RunContext, task: str, page_number: int) -> dict[str, Any]:
-    """Fila de la tabla `repos` (columnas en el orden de borrador-tablas-raw.md)."""
+    """Fila de la tabla `repos` (columnas en el orden de docs/data-model.md)."""
     return {
         "extraction_id": ctx.extraction_id,
         "run_at": ctx.run_at_iso,
@@ -136,7 +136,7 @@ def traffic_path_row(item: dict[str, Any], ctx: RunContext, task: str, page_numb
 
 
 def terminate_row(ctx: RunContext) -> dict[str, Any]:
-    """Fila de cierre de la corrida en `extractions` (politicas.md: task `terminate`)."""
+    """Fila de cierre de la corrida en `extractions` (docs/ingestion.md: task `terminate`)."""
     return {
         "extraction_id": ctx.extraction_id,
         "run_at": ctx.run_at_iso,

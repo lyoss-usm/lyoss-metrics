@@ -20,7 +20,7 @@ def tables(writer):
 
 
 def definicion_completa(extraction_rows, task=TASK) -> bool:
-    """Definicion de politicas.md, implementada de forma independiente:
+    """Definicion de docs/ingestion.md, implementada de forma independiente:
     1. todas succeeded, 2. page_number consecutivos desde 1, 3. la ultima con has_more=false."""
     rows = sorted((r for r in extraction_rows if r["task"] == task), key=lambda r: r["page_number"])
     if not rows:
@@ -123,7 +123,7 @@ def test_iterador_vacio_no_es_completa(ctx):
     assert w.calls == [] and not result.complete and result.pages == 0
 
 
-# --- Propiedad: result.complete == definicion de politicas.md ------------------------------------
+# --- Propiedad: result.complete == definicion de docs/ingestion.md ------------------------------------
 def _escenarios():
     """Todas las combinaciones: n paginas (1-4), pagina fallida de la API (ninguna o k),
     paginas vacias, y un fallo del writer (ninguno, llamada N, o tabla completa)."""

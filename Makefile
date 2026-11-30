@@ -78,7 +78,7 @@ push: check-project ## Sube la ultima imagen construida con `make image`
 	docker push $(IMAGE_BASE):$$(cat $(TAG_FILE))
 
 audit: ## Audita los endpoints de GitHub (usa GH_TOKEN de .env)
-	uv run python api_audit.py
+	uv run python scripts/api_audit.py
 
 clean: ## Elimina .venv y caches de Python
 	rm -rf .venv

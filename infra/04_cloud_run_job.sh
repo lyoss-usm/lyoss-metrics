@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Crea o actualiza el Cloud Run Job del recolector (mvp-ingesta.md, secciones 7 y 9).
+# Crea o actualiza el Cloud Run Job del recolector.
 # Reejecutable: si el job existe lo actualiza (p. ej. al cambiar la imagen), si no lo crea.
 #
 # Uso: PROJECT_ID=... ORG=... APP_ID=... INSTALL_ID=... SECRETO=... \

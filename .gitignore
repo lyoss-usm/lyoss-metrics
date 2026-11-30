@@ -1,7 +1,10 @@
-*.env
+.env
 !.env.example
+.venv/
 __pycache__/
+.pytest_cache/
 *.pem
 *.key
- .last-image-tag
+*.log
 *.temp*
+.last-image-tag

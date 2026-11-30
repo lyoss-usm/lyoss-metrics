@@ -1,4 +1,4 @@
-"""Orquestacion de la corrida (mvp-ingesta.md, seccion 4).
+"""Orquestacion de la corrida.
 
 Corrida completa:        python -m collector.main
 Una sola tarea (pruebas): python -m collector.main --task actions [--repo-id N]

@@ -1,7 +1,7 @@
 [project]
 name = "lyoss-collector"
 version = "0.1.0"
-description = "Recolector diario de metricas de GitHub hacia BigQuery (capa raw)"
+description = "Recolector diario de metricas de GitHub hacia BigQuery"
 requires-python = ">=3.12"
 dependencies = [
     "requests>=2.32",

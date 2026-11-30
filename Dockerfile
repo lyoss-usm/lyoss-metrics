@@ -1,4 +1,4 @@
-# Imagen del recolector (mvp-ingesta.md, secciones 7 y 12).
+# Imagen del recolector.
 # Python 3.12 = version minima de requires-python (>=3.12) en pyproject.toml.
 
 # --- etapa 1: dependencias desde el lockfile congelado, sin grupo dev -------------------------

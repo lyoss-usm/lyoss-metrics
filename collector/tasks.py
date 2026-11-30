@@ -1,4 +1,4 @@
-"""Ejecucion de tareas con el invariante de escritura por pagina (mvp-ingesta.md, seccion 4).
+"""Ejecucion de tareas con el invariante de escritura por pagina.
 
 Una fila de `extractions` con result=succeeded para la pagina k solo se escribe despues de que
 los datos de la pagina k quedaron cargados.

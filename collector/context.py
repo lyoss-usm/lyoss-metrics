@@ -1,4 +1,4 @@
-"""Valores fijos de una corrida (mvp-ingesta.md, seccion 3)."""
+"""Valores fijos de una corrida."""
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 

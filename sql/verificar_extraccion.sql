@@ -3,7 +3,7 @@
 -- Parametro:  @eid  (INT64)  extraction_id de la extraccion a revisar.
 -- Dataset:    las tablas van sin calificar; se resuelven con --dataset_id.
 --
--- Poda de particion: extraction_id = micros(run_at) (mvp-ingesta.md, seccion 3), asi que
+-- Poda de particion: extraction_id = micros(run_at) (docs/ingestion.md), asi que
 -- `run_at = TIMESTAMP_MICROS(@eid)` apunta a la unica particion mensual de esa extraccion.
 -- Todas las consultas filtran por ese predicado.
 --
@@ -22,7 +22,7 @@ FROM extractions
 WHERE run_at = TIMESTAMP_MICROS(@eid) AND extraction_id = @eid AND task = 'terminate';
 
 
--- ==== 2. Tasks INCOMPLETAS segun politicas.md (vacio = todas completas)
+-- ==== 2. Tasks INCOMPLETAS segun docs/ingestion.md (vacio = todas completas)
 -- Completa = todas succeeded + page_number consecutivos desde 1 + ultima pagina con has_more = false.
 WITH por_task AS (
   SELECT
@@ -112,7 +112,7 @@ WHERE run_at = TIMESTAMP_MICROS(@eid) AND extraction_id = @eid
 GROUP BY task;
 
 
--- ==== 6. Claves naturales duplicadas dentro de la extraccion (politicas.md; sobrantes debe ser 0)
+-- ==== 6. Claves naturales duplicadas dentro de la extraccion (docs/ingestion.md; sobrantes debe ser 0)
 -- sobrantes = filas - claves distintas.
 SELECT 'repos (id)' AS tabla, COUNT(*) AS filas, COUNT(*) - COUNT(DISTINCT id) AS sobrantes
 FROM repos WHERE run_at = TIMESTAMP_MICROS(@eid) AND extraction_id = @eid
