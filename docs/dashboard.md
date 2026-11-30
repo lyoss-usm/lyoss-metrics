@@ -38,7 +38,7 @@
 - Las métricas usan los datos disponibles aunque cubran menos que el período pedido, y señalan los períodos incompletos o no calculables.
 - Las métricas de crecimiento necesitan al menos 2 días de datos.
 - Las visitas son totales, no únicas.
-- Cada mart marca los datos como provisionales o maduros. Criterio de madurez de un día de tráfico: existe una versión capturada al menos *X* días después (X pendiente de medir con datos reales).
+- Cada mart marca los datos como provisionales o maduros. Un día de tráfico es maduro si existe una captura completa hecha al menos **3 días** después (medido: desde ese desfase GitHub ya no corrige los conteos).
 - "Sin recolectar" se distingue de "cero" por la presencia de la tarea `commits:{repo_id}` en `extractions`.
 
 ## Marts
@@ -62,6 +62,31 @@ Una fila por repo, con su estado en la última ejecución completa de la tarea `
 
 Decisiones: una foto vieja se muestra con `fresh = false` hasta que haya una nueva; la categoría de `pushed_at` se calcula en el dashboard; lenguaje y tópicos viven en el mart de tendencias.
 
+### traffic_daily
+
+Una fila por repo y día UTC (estrategia B: la última versión vista de cada día). GitHub entrega 14 días por consulta, incluidos los días en cero; el día actual llega parcial y figura como no maduro. Responde visitas por día y visitas del último mes por nivel.
+
+| Tipo | Campo | Descripción |
+| --- | --- | --- |
+| INT64 | repo_id | id del repo |
+| STRING | display_name | de `repos_snapshot` (el id si el repo ya no existe) |
+| DATE | date | día UTC |
+| INT64 | views, views_uniques | vistas totales y visitantes únicos del día |
+| INT64 | clones, clones_uniques | clones totales y únicos del día |
+| BOOLEAN | mature | el día ya no cambiará |
+
+### traffic_referrers
+
+Orígenes de las visitas de los últimos 14 días por repo (estrategia A: la última tarea completa de cada repo). Un repo sin orígenes no tiene filas.
+
+| Tipo | Campo | Descripción |
+| --- | --- | --- |
+| INT64 | repo_id | id del repo |
+| STRING | display_name | de `repos_snapshot` |
+| STRING | referrer | dominio de origen |
+| INT64 | views, views_uniques | vistas totales y únicas desde ese origen |
+| DATE | snapshot_date | fecha de la captura |
+
 ### Pendientes
 
-Tráfico, tendencias y actividad.
+Tendencias y actividad. Verificación de los marts contra raw: `sql/verificar_marts.sql`.

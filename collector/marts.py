@@ -34,6 +34,8 @@ class PublicCopy:
 # Marts que se publican. Un mart que no esta aqui solo existe en el dataset privado.
 PUBLIC_COPIES = (
     PublicCopy("repos_snapshot", exclude=("name", "visibility")),
+    PublicCopy("traffic_daily"),
+    PublicCopy("traffic_referrers"),
 )
 
 
